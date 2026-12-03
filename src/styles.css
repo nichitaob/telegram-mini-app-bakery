@@ -1,0 +1,77 @@
+/* Colours come from the user's Telegram theme (light, dark, custom); the fallbacks are for the browser. */
+:root {
+  --bg: var(--tg-theme-bg-color, #ffffff);
+  --bg2: var(--tg-theme-secondary-bg-color, #f2f1ee);
+  --text: var(--tg-theme-text-color, #1d1b18);
+  --hint: var(--tg-theme-hint-color, #7d776e);
+  --accent: var(--tg-theme-button-color, #b5542b);
+  --accent-text: var(--tg-theme-button-text-color, #ffffff);
+  --link: var(--tg-theme-link-color, #b5542b);
+  --warn: var(--tg-theme-destructive-text-color, #b3261e);
+  --line: color-mix(in srgb, var(--hint) 20%, transparent);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+main { padding: 16px 16px 96px; max-width: 560px; margin: 0 auto; }
+
+.shop { padding: 8px 0 16px; display: grid; gap: 4px; }
+.shop-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.shop h1 { font-size: 26px; letter-spacing: -0.01em; }
+.lang { border: 0; background: var(--bg2); color: var(--link); font-weight: 600; font-size: 13px; padding: 6px 10px; border-radius: 8px; }
+.shop p { color: var(--hint); font-size: 14px; }
+.shop .hint { color: var(--text); }
+
+.tabs { position: sticky; top: 0; z-index: 2; display: flex; gap: 6px; overflow-x: auto; padding: 8px 16px; margin: 0 -16px; background: var(--bg); scrollbar-width: none; }
+.tabs button { flex: none; border: 0; background: var(--bg2); padding: 7px 14px; border-radius: 999px; font-size: 15px; }
+.tabs button.on { background: var(--accent); color: var(--accent-text); }
+
+section { scroll-margin-top: 52px; padding-top: 18px; }
+section h2 { font-size: 20px; margin-bottom: 4px; }
+.item { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.item h3 { font-size: 16px; font-weight: 600; }
+.item p { color: var(--hint); font-size: 14px; margin-top: 2px; }
+.item p.warn, .warn { color: var(--warn); font-size: 13px; }
+.buy { display: grid; justify-items: end; align-content: start; gap: 6px; flex: none; }
+.price { font-weight: 600; font-variant-numeric: tabular-nums; }
+.add { border: 0; background: var(--bg2); color: var(--link); padding: 7px 14px; border-radius: 10px; font-weight: 600; font-size: 14px; transition: transform .15s; }
+.add:active, .stepper button:active, .slots button:active { transform: scale(.94); }
+
+.stepper { display: inline-flex; align-items: center; background: var(--accent); color: var(--accent-text); border-radius: 10px; }
+.stepper button { border: 0; background: none; color: inherit; width: 34px; height: 32px; font-size: 18px; transition: transform .15s; }
+.stepper output { min-width: 18px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.sheet-bg { position: fixed; inset: 0; background: rgb(0 0 0 / .35); display: grid; align-items: end; z-index: 5; animation: fade .2s; }
+.sheet { background: var(--bg); border-radius: 16px 16px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); display: grid; gap: 8px; animation: up .25s cubic-bezier(.16, 1, .3, 1); }
+.sheet h3 { font-size: 18px; margin-bottom: 4px; }
+.opt { display: flex; justify-content: space-between; border: 0; background: var(--bg2); padding: 14px; border-radius: 12px; font-size: 16px; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes up { from { transform: translateY(40%); } }
+
+.cart h1, .done h1 { font-size: 24px; margin-bottom: 12px; }
+.cart h2 { font-size: 17px; margin: 24px 0 10px; }
+.lines { list-style: none; padding: 0; margin: 0; }
+.lines li { display: grid; grid-template-columns: 1fr auto 72px; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.ln small { display: block; color: var(--hint); font-size: 13px; }
+.lp { text-align: right; font-variant-numeric: tabular-nums; }
+.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.slots button { border: 0; background: var(--bg2); padding: 9px 0; border-radius: 10px; font-variant-numeric: tabular-nums; transition: transform .15s; }
+.slots button.on { background: var(--accent); color: var(--accent-text); }
+.comment { display: grid; gap: 6px; margin-top: 20px; color: var(--hint); font-size: 14px; }
+.comment textarea { font: inherit; color: var(--text); background: var(--bg2); border: 0; border-radius: 10px; padding: 10px; resize: none; }
+.sum { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; font-size: 17px; }
+.sum b { font-size: 22px; }
+.link { border: 0; background: none; color: var(--link); padding: 0; font-size: 15px; }
+.back { margin-bottom: 10px; }
+.empty { display: grid; gap: 8px; justify-items: start; }
+
+.done { display: grid; gap: 8px; padding-top: 18vh; }
+.done .num { font-size: 56px; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; animation: up .5s cubic-bezier(.16, 1, .3, 1); }
+.done p { color: var(--hint); }
+
+/* stand-in for Telegram's MainButton when the app is opened in a normal browser */
+.fallback-main { position: fixed; left: 16px; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 528px; margin: 0 auto; border: 0; border-radius: 12px; padding: 14px; background: var(--accent); color: var(--accent-text); font-weight: 600; font-size: 16px; }
+.fallback-main:disabled { opacity: .6; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
