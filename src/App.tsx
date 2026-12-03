@@ -4,6 +4,8 @@ import { cartReducer, count, linePrice, pickupSlots, total, type Line } from "./
 import { categories, itemById, items, shop, tr, ui, type Item, type Lang } from "./menu.ts";
 import * as tg from "./telegram.ts";
 
+const STATIC = import.meta.env.VITE_STATIC === "1";
+
 type Screen = { name: "menu" } | { name: "cart" } | { name: "done"; id: number; pickup: string; total: number };
 
 const LangCtx = createContext<Lang>("ro");
@@ -204,6 +206,12 @@ function Cart({ lines, dispatch, onBack, onDone }: {
     if (busy || !lines.length || !pickup) return;
     setBusy(true);
     try {
+      if (STATIC) {
+        // static web build (GitHub Pages): no server behind it, so the order is confirmed locally
+        tg.haptic.ok();
+        onDone(1000 + Math.floor(Math.random() * 9000), pickup, sum);
+        return;
+      }
       const r = await fetch("/api/order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
