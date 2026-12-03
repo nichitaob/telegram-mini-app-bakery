@@ -1,5 +1,7 @@
 # Order-ahead Mini App for a bakery
 
+**Live demo:** https://nichitaob.github.io/telegram-mini-app-bakery/ (opens in a normal browser; inside Telegram it uses the native buttons)
+
 A Telegram Mini App where customers order bread, pastries and coffee for pickup, and a small server
 that checks every order, recalculates it and passes it to the bakery's staff chat.
 
